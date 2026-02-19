@@ -1,16 +1,54 @@
-# wcag_accessibility_demo
+# WCAG Accessibility Demo
 
-A new Flutter project.
+A Flutter app that demonstrates every [WCAG 2.2 Level A](https://www.w3.org/TR/WCAG22/) success criterion relevant to mobile apps — as interactive **bad vs. good** widget pairs with code snippets and explanations.
 
-## Getting Started
+## What it is
 
-This project is a starting point for a Flutter application.
+Each WCAG rule is shown as a live, side-by-side demo: the inaccessible pattern on the left and the accessible fix on the right. Tap any rule to see the widgets in action, read the code diff, and understand *why* the accessible version passes the criterion.
 
-A few resources to get you started if this is your first Flutter project:
+```
+Perceivable  →  Operable  →  Understandable  →  Robust
+    1.1.1           2.1.1           3.1.1          4.1.2
+    1.3.x           2.1.2           3.2.x
+    1.4.1           2.1.4           3.3.x
+                    2.2.x
+                    2.3.1
+                    2.4.x
+                    2.5.x
+```
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+## Running the app
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+```bash
+flutter pub get
+flutter run
+```
+
+## Running tests
+
+```bash
+flutter test
+```
+
+148 tests covering demo scenario structure, data wiring, screens, and widgets.
+
+## Project structure
+
+```
+lib/
+  data/         # WCAG data model + registry (wcag_data.dart)
+  demos/        # One file per rule — bad/good widget pairs + code + explanation
+  screens/      # Dashboard → Principle → Section → Rule Detail
+  widgets/      # Shared UI components
+test/
+  data/         # Registry structure tests
+  demos/        # Per-rule demo list tests
+  screens/      # Navigation and rendering tests
+  widgets/      # Widget unit tests
+```
+
+## Adding a new rule
+
+1. Create `lib/demos/{rule_name}_demos.dart` with a `List<DemoScenario>` export.
+2. Wire it into `lib/data/wcag_data.dart` — import + add to the relevant `Section`.
+3. Add a test file at `test/demos/{rule_name}_demos_test.dart`.
